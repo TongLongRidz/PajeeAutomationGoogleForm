@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Google Form Auto-Fill Bridge",
+  "version": "1.0.0",
+  "description": "ตัวเชื่อมระหว่างโปรแกรมเดสก์ท็อป Rust กับหน้าต่าง Brave/Chrome ที่เปิด Google Form อยู่",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "windows",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/forms/*",
+    "https://forms.gle/*",
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/forms/*"
+      ],
+      "js": [
+        "content-form.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content-ai.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
